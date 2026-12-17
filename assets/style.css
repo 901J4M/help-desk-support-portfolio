@@ -1,0 +1,471 @@
+/* =========================================
+   NEXUS_IT — CYBERPUNK PORTFOLIO
+   ========================================= */
+
+:root {
+  --background: #080a12;
+  --surface: #101522;
+  --surface-light: #171e30;
+  --cyan: #00f5d4;
+  --purple: #a855f7;
+  --pink: #ff3cac;
+  --white: #edf3ff;
+  --muted: #8995ad;
+  --border: rgba(0, 245, 212, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+.background-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 212, 0.035) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* NAVIGATION */
+
+.site-header {
+  min-height: 85px;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(8, 10, 18, 0.92);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--cyan);
+}
+
+.navigation {
+  display: flex;
+  gap: 35px;
+}
+
+.navigation a {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+  color: var(--cyan);
+}
+
+.system-status {
+  font-size: 0.65rem;
+  color: var(--cyan);
+  letter-spacing: 1px;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 620px;
+  padding: 110px 9%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(2.7rem, 6vw, 5.3rem);
+  line-height: 1.15;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--cyan);
+  text-shadow: 0 0 25px rgba(0, 245, 212, 0.2);
+}
+
+.hero-description {
+  max-width: 520px;
+  color: var(--muted);
+  margin-top: 25px;
+  font-size: 1rem;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-block;
+  padding: 14px 22px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.primary-button {
+  color: var(--background);
+  background: var(--cyan);
+  border: 1px solid var(--cyan);
+}
+
+.primary-button:hover {
+  background: transparent;
+  color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0, 245, 212, 0.25);
+}
+
+.secondary-button {
+  color: var(--white);
+  border: 1px solid var(--purple);
+}
+
+.secondary-button:hover {
+  background: var(--purple);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
+/* TERMINAL */
+
+.terminal {
+  background: #0b101c;
+  border: 1px solid rgba(0, 245, 212, 0.35);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 0 35px rgba(0, 245, 212, 0.08),
+    12px 12px 0 rgba(168, 85, 247, 0.08);
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 18px;
+  background: var(--surface-light);
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-header p {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.terminal-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pink);
+}
+
+.terminal-dots span:nth-child(2) {
+  background: #facc15;
+}
+
+.terminal-dots span:nth-child(3) {
+  background: var(--cyan);
+}
+
+.terminal-body {
+  padding: 28px 22px;
+  font-family: monospace;
+  font-size: 0.78rem;
+  line-height: 2.3;
+}
+
+.terminal-muted {
+  color: var(--muted);
+}
+
+.terminal-green {
+  color: var(--cyan);
+}
+
+.terminal-command {
+  color: var(--purple);
+}
+
+.cursor {
+  color: var(--cyan);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.hero-index {
+  position: absolute;
+  bottom: 35px;
+  right: 9%;
+  color: var(--muted);
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.7rem;
+}
+
+/* SECTION HEADINGS */
+
+.about-section,
+.skills-section,
+.tickets-section {
+  padding: 90px 9%;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.section-heading h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+  letter-spacing: 1px;
+}
+
+.section-heading h2 span {
+  color: var(--cyan);
+}
+
+.about-text,
+.tickets-intro {
+  max-width: 760px;
+  margin-top: 25px;
+  color: var(--muted);
+}
+
+/* SKILL CARDS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.skill-card {
+  min-height: 165px;
+  padding: 25px;
+  background: linear-gradient(145deg, var(--surface), #0c111e);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.15);
+}
+
+.skill-number {
+  color: var(--purple);
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.7rem;
+}
+
+.skill-card h3 {
+  margin: 18px 0 8px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.85rem;
+  color: var(--cyan);
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* SUPPORT TICKETS */
+
+.ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.ticket-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  transition: 0.3s ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(0, 245, 212, 0.12);
+}
+
+.ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.62rem;
+  color: var(--purple);
+}
+
+.ticket-status {
+  color: var(--cyan);
+}
+
+.ticket-card h3 {
+  margin: 25px 0 12px;
+  font-size: 1.1rem;
+}
+
+.ticket-card p {
+  min-height: 55px;
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+
+.ticket-category {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: #05070d;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+.footer-subtitle {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.6rem;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 80px;
+  }
+
+  .skills-grid,
+  .ticket-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .system-status {
+    display: none;
+  }
+}
+
+@media (max-width: 550px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .navigation {
+    gap: 15px;
+  }
+
+  .navigation a {
+    font-size: 0.62rem;
+  }
+
+  .hero {
+    padding: 75px 7%;
+  }
+
+  .skills-grid,
+  .ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section,
+  .skills-section,
+  .tickets-section {
+    padding: 65px 7%;
+  }
+}
+a.ticket-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
