@@ -610,12 +610,14 @@ a:focus-visible {
   }
 }
 /* POWER SHELL EVIDENCE IMAGES */
-
 .evidence-image {
   width: 100%;
+  max-width: 650px;
+  max-height: 400px;
   height: auto;
+  object-fit: contain;
   display: block;
-  margin: 18px 0;
+  margin: 18px auto;
   border: 1px solid var(--cyan);
   border-radius: 8px;
   background: var(--surface);
