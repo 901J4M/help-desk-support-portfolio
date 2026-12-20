@@ -609,3 +609,14 @@ a:focus-visible {
     display: none;
   }
 }
+/* POWER SHELL EVIDENCE IMAGES */
+
+.evidence-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 18px 0;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: var(--surface);
+}
