@@ -331,7 +331,28 @@
           investigations, troubleshooting processes, root cause analysis, and
           resolutions.
         </p>
+<div class="ticket-controls">
+  <input
+    type="search"
+    id="ticket-search"
+    placeholder="Search tickets by ID, title, or keyword..."
+    aria-label="Search support tickets"
+  />
 
+  <select id="ticket-category-filter" aria-label="Filter tickets by category">
+    <option value="all">ALL CATEGORIES</option>
+    <option value="networking">NETWORKING</option>
+    <option value="systems">SYSTEMS</option>
+    <option value="hardware">HARDWARE</option>
+    <option value="applications">APPLICATIONS</option>
+    <option value="active directory">ACTIVE DIRECTORY</option>
+    <option value="software">SOFTWARE</option>
+    <option value="remote access">REMOTE ACCESS</option>
+    <option value="security">SECURITY</option>
+  </select>
+
+  <p id="ticket-results" aria-live="polite">Showing all 12 tickets</p>
+</div>
         <div class="ticket-grid">
           <a
             href="https://github.com/901J4M/help-desk-support-portfolio/blob/main/tickets/HD-001-wifi-connectivity.md"
@@ -573,5 +594,6 @@
       <p class="footer-subtitle">BUILDING. TROUBLESHOOTING. LEARNING.</p>
       <p class="footer-subtitle">© 2026 JAMARI BOYD</p>
     </footer>
+    <script src="script.js"></script>
   </body>
 </html>
